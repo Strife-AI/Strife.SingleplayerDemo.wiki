@@ -82,12 +82,12 @@ The decider is smart enough to not kick off a new decision if the one in progres
         StrifeML::GroupedSampleView<SampleType, PlayerAction>* samplesByActionType;
     };
 
-* SampleRepository allows you to create grouped views, which allow you to group samples by some value on the sample. For example, grouping samples by the player action.
-* ReceiveSample() allows you to control how samples get stored.
-* TrySelectSequenceSamples() allows you to control how samples for a batch entry get picked. In this instance, it calls TryPickRandomSequence(), which picks a random value from the grouped view (e.g. MoveLeft), and then picks a random sample from that group. It will then pick the preceding samples in time that led up to that sample (just like how we did it in chaser).
+* `SampleRepository` allows you to create grouped views, which allow you to group samples by some value on the sample. For example, grouping samples by the player action.
+* `ReceiveSample()` allows you to control how samples get stored.
+* `TrySelectSequenceSamples()` allows you to control how samples for a batch entry get picked. In this instance, it calls `TryPickRandomSequence()`, which picks a random value from the grouped view (e.g. MoveLeft), and then picks a random sample from that group. It will then pick the preceding samples in time that led up to that sample (just like how we did it in chaser).
 * You can set the batch size, training frequency, and the minimum number of samples that have to be available before training starts by settings appropriate values on the trainer. When the trainer is done training a batch, it pushes an updated network to the client.
 
-## Before the game starts up (see Game::OnGameStart() in [main.cpp](https://github.com/Strife-AI/Strife.SingleplayerDemo/blob/main/src/main.cpp)), create the networks you want to be available in the game.
+## Before the game starts up (see [Game::OnGameStart()](https://github.com/Strife-AI/Strife.SingleplayerDemo/blob/a4190c187a03df40e93ae9030b3721d6d1bfe9e4/src/main.cpp#L42) in [main.cpp](https://github.com/Strife-AI/Strife.SingleplayerDemo/blob/main/src/main.cpp)), create the networks you want to be available in the game.
     auto playerDecider = neuralNetworkManager->CreateDecider<PlayerDecider>();
     auto playerTrainer = neuralNetworkManager->CreateTrainer<PlayerTrainer>();
     neuralNetworkManager->CreateNetwork("nn", playerDecider, playerTrainer);
@@ -98,7 +98,7 @@ The decider is smart enough to not kick off a new decision if the one in progres
     sensorDefinition.Add<TilemapEntity>(2).SetColor(Color::Gray()).SetPriority(0);
     neuralNetworkManager->SetSensorObjectDefinition(sensorDefinition);
 
-## When creating the player (see PlayerEntity::OnAdded()), add a grid sensor component:
+## When creating the player (see [PlayerEntity::OnAdded()](https://github.com/Strife-AI/Strife.SingleplayerDemo/blob/a4190c187a03df40e93ae9030b3721d6d1bfe9e4/src/PlayerEntity.cpp#L58)), add a grid sensor component:
     auto gridSensor = AddComponent<GridSensorComponent<40, 40>>("grid", Vector2(16, 16));
     gridSensor->render = true;
 Note that the size 40x40 must match the GridSensorOutput size since it's part of the type.
